@@ -1,186 +1,156 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { PERSONAL, STATS } from "@/lib/data";
-import { ArrowDown } from "lucide-react";
-import { FaLinkedin, FaGithub, FaWhatsapp } from "react-icons/fa";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+const ease = [0.16, 1, 0.3, 1] as const;
+
+const SOCIALS = [
+  { href: PERSONAL.linkedin, label: "LinkedIn" },
+  { href: PERSONAL.github,   label: "GitHub" },
+  { href: PERSONAL.whatsapp, label: "WhatsApp" },
+];
+
+const CONTENTS = [
+  { no: "01", label: "Selected Work", href: "#work" },
+  { no: "02", label: "Experience",    href: "#experience" },
+  { no: "03", label: "About",         href: "#about" },
+  { no: "04", label: "Expertise",     href: "#skills" },
+  { no: "05", label: "Education",     href: "#education" },
+  { no: "06", label: "Get in Touch",  href: "#contact" },
+];
 
 export default function Hero() {
-  const [isInView, setIsInView] = useState(false);
-  const imgRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0.5 }
-    );
-    if (imgRef.current) observer.observe(imgRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   const go = (href: string) =>
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  const year = new Date().getFullYear();
 
   return (
-    <section
-      id="home"
-      className="w-full min-h-[100vh] flex flex-col items-center relative overflow-hidden"
-      style={{ paddingTop: "120px", paddingBottom: "64px" }}
-    >
-      {/* Decorative background — orange glow blobs + dot grid */}
-      <div className="absolute inset-0 dot-pattern opacity-40 pointer-events-none" />
-      <div
-        className="glow-blob animate-glow-pulse pointer-events-none"
-        style={{ width: "600px", height: "600px", top: "-100px", right: "-150px", opacity: 0.7 }}
-      />
-      <div
-        className="glow-blob pointer-events-none"
-        style={{ width: "400px", height: "400px", bottom: "0", left: "-100px", opacity: 0.4 }}
-      />
+    <section id="home" className="pt-20 md:pt-28 pb-14 md:pb-20">
+      <div className="container-x">
 
-      <div className="w-[88%] max-w-5xl mx-auto flex flex-col my-auto gap-8 md:gap-12 relative z-10">
+        {/* ── Masthead strip ── */}
+        <motion.div
+          className="border-y border-fg py-2 flex items-center justify-between gap-4 kicker !text-fg"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, ease }}
+        >
+          <span><span className="hidden sm:inline">Portfolio · </span>Vol. {year}</span>
+          <span className="hidden sm:inline text-fg-3">{PERSONAL.location}</span>
+          <span className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 bg-accent" />
+            Available for work
+          </span>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="mt-8 md:mt-12 grid md:grid-cols-12 gap-8 md:gap-10 lg:gap-14">
 
-          {/* Left — Text */}
-          <div className="animate-fade-in-up">
+          {/* ── Cover story ── */}
+          <motion.div
+            className="md:col-span-7 md:order-2 flex flex-col"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease, delay: 0.1 }}
+          >
+            <span className="kicker !text-accent">00 — Introduction</span>
 
-            {/* Availability badge */}
-            <div className="inline-flex items-center gap-3 mb-6 px-5 py-2 border border-accent/40 bg-accent/10 rounded-full text-xs font-mono tracking-widest text-accent shadow-[0_0_15px_rgba(249,115,22,0.1)]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inset-0 inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex rounded-full h-full w-full bg-accent" />
-              </span>
-              <span className="leading-none pt-0.5">Available for work</span>
+            <h1 className="mt-4 font-serif font-bold tracking-tight text-fg leading-[0.9] text-[3.6rem] sm:text-7xl lg:text-[6.5rem]">
+              Osama<br />Elfeky<span className="text-accent">.</span>
+            </h1>
+            <p className="mt-4 kicker">Osama Fayez Abdelkhalik Attia Othman</p>
+
+            <div className="mt-8 border-t border-border pt-6">
+              <p className="font-serif italic text-2xl md:text-3xl text-fg leading-tight">
+                Software Engineer &amp; Medical Informatics.
+              </p>
+              <p className="mt-4 text-base md:text-lg text-fg-2 leading-relaxed max-w-xl">
+                {PERSONAL.tagline}
+              </p>
             </div>
 
-            <span className="editorial-label block mb-4 md:mb-6 text-accent">00 — Introduction</span>
-
-            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight md:leading-none text-fg mb-10 md:mb-16">
-              Osama Fayez<br/>Abdelkhalik<br/>
-              <span className="relative inline-block">
-                Attia Othman.
-                <span
-                  className="absolute -bottom-2 left-0 h-[3px] bg-accent rounded-full"
-                  style={{ width: "60%" }}
-                />
-              </span>
-            </h1>
-
-            <p className="text-xl text-fg-2 font-light leading-[1.8] mb-12 max-w-md">
-              Software Engineer &amp; Medical Informatics. {PERSONAL.tagline}
-            </p>
-
-            <div className="flex items-center gap-6">
-              <button
-                onClick={() => go("#work")}
-                className="group relative text-sm font-medium tracking-wide border-b border-fg pb-1 hover:text-accent hover:border-accent transition-colors uppercase overflow-hidden"
-              >
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button onClick={() => go("#work")} className="btn-box btn-box-accent group">
                 Selected Work
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full" />
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
               </button>
-              <button
-                onClick={() => go("#contact")}
-                className="text-sm font-medium tracking-wide text-fg-3 hover:text-accent transition-colors uppercase"
-              >
+              <button onClick={() => go("#contact")} className="btn-box">
                 Get in Touch
               </button>
             </div>
-          </div>
 
-          {/* Right — Photo & Stats */}
-          <div
-            className="flex flex-col gap-12 animate-fade-in-up"
-            style={{ animationDelay: "0.2s" }}
-          >
-            {/* Photo with orange corner accent */}
-            <div className="relative" ref={imgRef}>
-              {/* Orange corner decoration */}
-              <div
-                className="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-accent pointer-events-none z-10"
-                style={{ borderRadius: "0 4px 0 0" }}
-              />
-              <div
-                className="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-accent pointer-events-none z-10"
-                style={{ borderRadius: "0 0 0 4px" }}
-              />
-
-              <div className="group relative w-full aspect-[4/5] overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-700" style={{ borderRadius: "50% 50% 8px 8px" }}>
-                <Image
-                  src="/profile.jpg"
-                  alt="Osama Elfeky"
-                  fill
-                  className={`object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out ${isInView ? "max-lg:grayscale-0 max-lg:scale-105" : ""}`}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-                {/* Subtle orange gradient overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-t from-accent/10 to-transparent transition-opacity duration-700 ${isInView ? "max-lg:opacity-100 opacity-0 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"}`} />
-              </div>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8">
-              {STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="group p-4 border border-border hover:border-accent/40 hover:bg-accent/5 transition-all duration-300 rounded-[4px]"
-                >
-                  <div className="editorial-label mb-2 group-hover:text-accent transition-colors">{stat.label}</div>
-                  <div className="font-serif text-2xl font-bold text-fg mb-1">{stat.value}</div>
-                  <div className="text-xs text-fg-3">{stat.sub}</div>
-                </div>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-fg-2">
+              {SOCIALS.map(({ href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="link-u">
+                  {label} <ArrowUpRight size={13} />
+                </a>
               ))}
             </div>
 
-          </div>
+            {/* In this issue */}
+            <nav className="hidden md:block mt-auto pt-10" aria-label="Contents">
+              <div className="kicker !text-fg border-b border-fg pb-2 mb-1">In this issue</div>
+              <ol className="grid grid-cols-2 gap-x-8">
+                {CONTENTS.map(({ no, label, href }) => (
+                  <li key={no}>
+                    <a
+                      href={href}
+                      onClick={(e) => { e.preventDefault(); go(href); }}
+                      className="group flex items-baseline gap-3 py-2 border-b border-border text-sm"
+                    >
+                      <span className="font-mono text-[0.7rem] text-fg-3 group-hover:text-accent">{no}</span>
+                      <span className="font-serif text-base text-fg group-hover:text-accent transition-colors">{label}</span>
+                      <span className="flex-1 border-b border-dotted border-fg-3/40 translate-y-[-3px]" />
+                      <ArrowRight size={12} className="text-fg-3 group-hover:text-accent" />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </motion.div>
 
+          {/* ── Cover photo ── */}
+          <motion.figure
+            className="md:col-span-5 md:order-1"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.1, ease, delay: 0.25 }}
+          >
+            <div className="group relative aspect-[4/5] overflow-hidden bg-surface">
+              <Image
+                src="/profile.jpg"
+                alt="Osama Elfeky"
+                fill
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700"
+                priority
+              />
+            </div>
+            <figcaption className="fig-caption mt-3 pt-2 border-t border-border">
+              <b>Fig. 1</b>Osama Elfeky — {PERSONAL.location}.
+            </figcaption>
+          </motion.figure>
         </div>
 
-      </div>
-
-      {/* Bottom bar — socials + scroll */}
-      <div className="w-[88%] max-w-5xl mx-auto mt-auto pt-12 flex justify-between items-end animate-fade-in relative z-10">
-        <div className="flex gap-5">
-          <a
-            href={PERSONAL.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="group flex items-center justify-center w-9 h-9 border border-border hover:border-accent hover:bg-accent/10 rounded-[4px] text-fg-3 hover:text-accent transition-all duration-300"
-          >
-            <FaLinkedin size={16} />
-          </a>
-          <a
-            href={PERSONAL.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="group flex items-center justify-center w-9 h-9 border border-border hover:border-accent hover:bg-accent/10 rounded-[4px] text-fg-3 hover:text-accent transition-all duration-300"
-          >
-            <FaGithub size={16} />
-          </a>
-          <a
-            href={PERSONAL.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            className="group flex items-center justify-center w-9 h-9 border border-border hover:border-accent hover:bg-accent/10 rounded-[4px] text-fg-3 hover:text-accent transition-all duration-300"
-          >
-            <FaWhatsapp size={16} />
-          </a>
-        </div>
-
-        <button
-          onClick={() => go("#about")}
-          className="flex flex-col items-center gap-2 text-fg-3 hover:text-accent transition-colors group"
+        {/* ── By the numbers ── */}
+        <motion.div
+          className="mt-12 md:mt-16 border-t-2 border-fg"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease, delay: 0.45 }}
         >
-          <span className="editorial-label">Scroll</span>
-          <ArrowDown size={16} className="group-hover:translate-y-1 transition-transform" />
-        </button>
+          <div className="grid sm:grid-cols-3 sm:divide-x divide-border">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="py-5 sm:px-6 first:sm:pl-0 border-b sm:border-b-0 border-border">
+                <div className="kicker">{stat.label}</div>
+                <div className="mt-2 font-serif text-3xl font-bold text-fg leading-tight">{stat.value}</div>
+                <div className="mt-1 font-serif italic text-fg-3">{stat.sub}</div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

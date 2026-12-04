@@ -1,245 +1,193 @@
 "use client";
 
 import { EXPERIENCE, ExperienceEntry } from "@/lib/data";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
 import FadeIn from "./FadeIn";
 import Carousel from "./Carousel";
-import { useState, useRef, useEffect } from "react";
+import SectionHeader from "./SectionHeader";
 
-// Component to automatically highlight numbers in text
-const HighlightNumbers = ({ text }: { text: string }) => {
-  const parts = text.split(/(\d+)/);
-  return (
-    <>
-      {parts.map((part, i) =>
-        /\d+/.test(part) ? (
-          <strong key={i} className="text-accent font-bold">
-            {part}
-          </strong>
-        ) : (
-          part
-        )
-      )}
-    </>
-  );
+const SHORT: Record<string, string> = {
+  leadership: "Leadership",
+  "swe-it": "Engineering",
+  volunteering: "Community",
 };
 
-const ExperienceAccordion = ({ 
-  entry, 
-  isLast,
+// Highlight numbers in bullet text
+const HighlightNumbers = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(\d+)/).map((part, i) =>
+      /\d+/.test(part) ? <strong key={i} className="text-accent font-semibold">{part}</strong> : part
+    )}
+  </>
+);
+
+function Logo({ src, alt }: { src: string; alt: string }) {
+  return (
+    <span className="w-8 h-8 shrink-0 border border-border bg-white flex items-center justify-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} className="w-full h-full object-contain p-1" />
+    </span>
+  );
+}
+
+function Entry({
+  entry,
   isOpen,
-  onToggle
-}: { 
-  entry: ExperienceEntry; 
-  isLast: boolean;
+  onToggle,
+}: {
+  entry: ExperienceEntry;
   isOpen: boolean;
   onToggle: () => void;
-}) => {
-  const accordionRef = useRef<HTMLDivElement>(null);
+}) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isOpen && accordionRef.current) {
-      const element = accordionRef.current;
-      const yOffset = -120; // Accounts for the 80px navbar + some padding
-
-      const smoothScroll = () => {
-        if (element) {
-          const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      };
-
-      // Start scrolling almost immediately for a responsive feel
-      const t1 = setTimeout(smoothScroll, 50);
-      // Correct the position once the collapse animation of the previous item is finishing
-      const t2 = setTimeout(smoothScroll, 450);
-
-      return () => {
-        clearTimeout(t1);
-        clearTimeout(t2);
-      };
-    }
+    if (!isOpen || !ref.current) return;
+    const t = setTimeout(() => {
+      const el = ref.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 72 || top > window.innerHeight * 0.5) {
+        window.scrollTo({ top: top + window.scrollY - 88, behavior: "smooth" });
+      }
+    }, 380);
+    return () => clearTimeout(t);
   }, [isOpen]);
 
   return (
-    <div 
-      ref={accordionRef}
-      className={`group ${!isLast ? "border-b-2 border-border/60" : ""}`}
-      style={{
-        paddingTop: "1.5rem",
-        paddingBottom: "1.5rem",
-        marginBottom: !isLast ? "2rem" : "0"
-      }}
-    >
+    <div ref={ref} className="border-b border-border">
       <button
         onClick={onToggle}
-        className="w-full text-left py-4 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-8 hover:bg-fg/5 transition-colors px-4 -mx-4 md:px-6 md:-mx-6 rounded-2xl group relative"
+        aria-expanded={isOpen}
+        className="group w-full text-left py-6 md:py-8 grid grid-cols-[1fr_auto] md:grid-cols-12 gap-x-4 md:gap-x-8 gap-y-2 items-start"
       >
-        <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-16 w-full pr-20 md:pr-0">
-          {/* Period - Acts as the bullet/indicator */}
-          <div className="flex items-center gap-3 md:gap-5 md:w-64 shrink-0 md:pt-3">
-            <div
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                isOpen ? "bg-accent scale-125" : "bg-border group-hover:bg-accent/50"
-              }`}
-            />
-            <span
-              className={`text-xs md:text-sm tracking-[0.2em] font-semibold uppercase transition-colors duration-300 ${
-                isOpen ? "text-accent" : "text-fg-3"
-              }`}
-            >
-              {entry.period}
-            </span>
-          </div>
+        <span className={`md:col-span-3 font-mono text-xs pt-1 transition-colors ${isOpen ? "text-accent" : "text-fg-3"}`}>
+          {entry.period}
+        </span>
 
-          {/* Role & Org */}
-          <div className="flex-1 flex flex-col gap-2 md:gap-4 mt-2 md:mt-0">
-            <h4 className="font-serif text-2xl md:text-5xl font-bold text-fg group-hover:text-accent transition-colors leading-snug md:leading-[1.15]">
-              {entry.role}
-            </h4>
-            
-            <div className="flex flex-row items-center flex-wrap gap-3 md:gap-4 mt-1 md:mt-2">
-              {/* Logos */}
-              {(entry.logo || entry.secondaryLogo) && (
-                <div className="flex items-center -space-x-3">
-                  {entry.logo && (
-                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden shrink-0 border-2 border-bg bg-white flex items-center justify-center relative z-10 shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={entry.logo}
-                        alt={`${entry.org} logo`}
-                        className="w-full h-full object-contain p-1.5"
-                      />
-                    </div>
-                  )}
-                  {entry.secondaryLogo && (
-                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden shrink-0 border-2 border-bg bg-white flex items-center justify-center relative z-0 shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={entry.secondaryLogo}
-                        alt={`Secondary logo`}
-                        className="w-full h-full object-contain p-1.5"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-              <div className="text-base md:text-xl text-fg-2 font-medium">{entry.org}</div>
-            </div>
-          </div>
-        </div>
+        <span className="col-start-1 md:col-start-auto md:col-span-7 flex flex-col gap-2">
+          <span className="font-serif text-2xl md:text-3xl font-bold text-fg leading-tight group-hover:text-accent transition-colors">
+            {entry.role}
+          </span>
+          <span className="flex items-center gap-2.5">
+            {entry.logo && <Logo src={entry.logo} alt={`${entry.org} logo`} />}
+            {entry.secondaryLogo && (
+              <span className="hidden sm:inline-flex"><Logo src={entry.secondaryLogo} alt="Partner logo" /></span>
+            )}
+            <span className="font-serif italic text-fg-2 text-base md:text-lg leading-snug">{entry.org}</span>
+          </span>
+        </span>
 
-        {/* Toggle Icon */}
-        <div
-          className={`absolute top-6 right-2 md:static shrink-0 p-3 md:p-4 rounded-full border-2 border-border/40 group-hover:border-accent/60 bg-bg group-hover:bg-accent/10 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:shadow-md ${
-            isOpen ? "rotate-180 bg-accent/10 border-accent/60 text-accent shadow-sm scale-105" : "text-fg-3 group-hover:text-accent scale-100"
-          }`}
-        >
-          <ChevronDown 
-            size={28} 
-            strokeWidth={2.5} 
-            className={`md:w-9 md:h-9 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-              isOpen ? "group-hover:translate-y-1" : "group-hover:translate-y-1"
-            }`} 
-          />
-        </div>
+        <span className="row-start-1 col-start-2 md:row-start-auto md:col-start-auto md:col-span-2 justify-self-end kicker !text-fg pt-1 flex items-center gap-2">
+          <span className="hidden sm:inline">{isOpen ? "Close" : "Read"}</span>
+          <span className={`inline-block w-4 text-center text-base leading-none transition-transform duration-300 ${isOpen ? "rotate-45 text-accent" : ""}`}>+</span>
+        </span>
       </button>
 
-      {/* Expandable Content */}
       <div
-        className={`grid transition-all duration-500 ease-in-out ${
+        className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="overflow-hidden">
-          {/* Indented Text Content */}
-          <div className="px-2 md:px-0 md:pl-[19rem] pb-6 md:pb-8 pt-2">
-            {/* View Evidence Link */}
-            {entry.link && (
-              <div className="mb-6 md:mb-8">
-                <a
-                  href={entry.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-accent hover:text-accent/80 font-medium transition-colors bg-accent/10 px-4 py-1.5 rounded-full text-sm w-fit"
-                >
-                  View Evidence <ArrowUpRight size={14} />
+          <div className="md:grid md:grid-cols-12 md:gap-x-8 pb-8 md:pb-10">
+            <div className="md:col-start-4 md:col-span-9">
+              <ul className="flex flex-col gap-3 max-w-2xl">
+                {entry.bullets.map((bullet, bi) => (
+                  <li key={bi} className="flex gap-4 text-fg-2 leading-relaxed text-[0.95rem] md:text-base">
+                    <span className="font-mono text-[0.7rem] text-fg-3 pt-1 shrink-0">{String(bi + 1).padStart(2, "0")}</span>
+                    <span><HighlightNumbers text={bullet} /></span>
+                  </li>
+                ))}
+              </ul>
+
+              {entry.link && (
+                <a href={entry.link} target="_blank" rel="noopener noreferrer" className="link-u mt-5 text-sm font-medium text-fg">
+                  View evidence <ArrowUpRight size={14} />
                 </a>
-              </div>
-            )}
+              )}
 
-            <ul className="flex flex-col gap-5">
-              {entry.bullets.map((bullet, bi) => (
-                <li key={bi} className="text-fg-2 leading-relaxed flex gap-4 text-lg">
-                  <span className="text-accent mt-1.5 text-xl leading-none">•</span>
-                  <span>
-                    <HighlightNumbers text={bullet} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Centered Carousel */}
-          {entry.photos && entry.photos.length > 0 && (
-            <div className="pb-8 px-2 md:px-0">
-              <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-border/30 shadow-lg">
-                <Carousel photos={entry.photos} autoplay autoplayInterval={4000} />
-              </div>
+              {entry.photos && entry.photos.length > 0 && isOpen && (
+                <figure className="mt-8">
+                  <Carousel photos={entry.photos} autoplay autoplayInterval={4000} />
+                  <figcaption className="fig-caption mt-3">
+                    <b>Fig.</b>{entry.role}, {entry.org}.
+                  </figcaption>
+                </figure>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default function Experience() {
+  const [tab, setTab] = useState(EXPERIENCE[0].id);
   const [openId, setOpenId] = useState<string | null>(null);
+  const block = EXPERIENCE.find((b) => b.id === tab) ?? EXPERIENCE[0];
 
   return (
-    <section
-      id="experience"
-      className="pt-40 pb-24 md:pt-[20rem] md:pb-[15rem] bg-bg flex justify-center w-full"
-    >
-      <div className="w-[90%] md:w-[88%] max-w-5xl mx-auto">
-        <div className="flex items-center md:items-baseline gap-6 md:gap-8 mb-12 md:mb-[10rem] border-b-2 border-border/60 pb-6 md:pb-8">
-          <span className="text-accent font-mono text-2xl font-bold">02</span>
-          <h2 className="font-serif text-4xl md:text-7xl font-bold text-fg tracking-tight">
-            Experience
-          </h2>
-        </div>
+    <section id="experience" className="section-y bg-surface">
+      <div className="container-x">
+        <SectionHeader
+          index="02"
+          runningHead="Career"
+          title="Experience"
+          description="Leading national tech-education programmes, building systems in the Egyptian Navy, and years of IEEE community work."
+        />
 
-        <div className="flex flex-col gap-16 md:gap-32">
-          {EXPERIENCE.map((block) => (
-            <div key={block.id}>
-              <FadeIn delay={0.1}>
-                <h3 
-                  className="text-lg md:text-2xl font-bold text-fg uppercase tracking-[0.2em] border-b-2 border-border/60"
-                  style={{ paddingBottom: "1.5rem", marginBottom: "2.5rem" }}
-                >
-                  {block.heading}
-                </h3>
-              </FadeIn>
+        {/* Department index — plain text tabs */}
+        <FadeIn className="mb-2 -mx-5 px-5 md:mx-0 md:px-0 overflow-x-auto no-scrollbar">
+          <div role="tablist" className="flex items-baseline gap-x-5 md:gap-x-6 gap-y-2 whitespace-nowrap md:flex-wrap">
+            {EXPERIENCE.map((b, i) => {
+              const active = b.id === tab;
+              return (
+                <span key={b.id} className="flex items-baseline gap-x-5 md:gap-x-6">
+                  {i > 0 && <span className="text-fg-3/40 font-serif text-xl">/</span>}
+                  <button
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => { setTab(b.id); setOpenId(null); }}
+                    className={`font-serif text-xl transition-colors pb-1 border-b-2 ${
+                      active ? "text-fg border-accent" : "text-fg-3 border-transparent hover:text-fg"
+                    }`}
+                  >
+                    <span className="md:hidden">{SHORT[b.id] ?? b.heading}</span>
+                    <span className="hidden md:inline">{b.heading}</span>
+                    <sup className="ml-1 font-mono text-[0.6rem] text-fg-3">{b.entries.length}</sup>
+                  </button>
+                </span>
+              );
+            })}
+          </div>
+        </FadeIn>
 
-              <div className="flex flex-col">
-                {block.entries.map((entry, ei) => {
-                  const id = `${block.id}-${ei}`;
-                  return (
-                    <FadeIn key={ei} delay={0.1 + ei * 0.1}>
-                      <ExperienceAccordion 
-                        entry={entry} 
-                        isLast={ei === block.entries.length - 1} 
-                        isOpen={openId === id}
-                        onToggle={() => setOpenId(openId === id ? null : id)}
-                      />
-                    </FadeIn>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={block.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="mt-6 border-t-2 border-fg"
+          >
+            {block.entries.map((entry, ei) => {
+              const id = `${block.id}-${ei}`;
+              return (
+                <Entry
+                  key={id}
+                  entry={entry}
+                  isOpen={openId === id}
+                  onToggle={() => setOpenId(openId === id ? null : id)}
+                />
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

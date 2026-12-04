@@ -1,103 +1,81 @@
 "use client";
 
+import { useState } from "react";
 import { PERSONAL } from "@/lib/data";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { FaLinkedin, FaGithub, FaWhatsapp } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
+import FadeIn from "./FadeIn";
+
+const SOCIALS = [
+  { href: PERSONAL.linkedin, label: "LinkedIn" },
+  { href: PERSONAL.github,   label: "GitHub" },
+  { href: PERSONAL.whatsapp, label: "WhatsApp" },
+];
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${PERSONAL.email}`;
+    }
+  };
+
   return (
-    <section
-      id="contact"
-      className="py-32 md:py-[20rem] my-24 md:my-[15rem] bg-accent text-white flex justify-center w-full relative overflow-hidden"
-    >
-      {/* Stripe texture overlay */}
-      <div className="absolute inset-0 stripe-pattern pointer-events-none" />
+    <section id="contact" className="bg-accent text-white">
+      <div className="container-x py-20 md:py-28">
+        <FadeIn>
+          <div className="border-t-2 border-white pt-2.5 flex items-baseline justify-between kicker !text-white">
+            <span>No. 06</span>
+            <span className="text-white/75">Get in Touch</span>
+          </div>
 
-      {/* Subtle glow circles */}
-      <div
-        className="absolute rounded-full pointer-events-none"
-        style={{
-          width: "500px",
-          height: "500px",
-          top: "-150px",
-          left: "-150px",
-          background: "rgba(255,255,255,0.06)",
-          filter: "blur(60px)",
-        }}
-      />
-      <div
-        className="absolute rounded-full pointer-events-none"
-        style={{
-          width: "400px",
-          height: "400px",
-          bottom: "-100px",
-          right: "-100px",
-          background: "rgba(255,255,255,0.06)",
-          filter: "blur(60px)",
-        }}
-      />
+          <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <a
+                href={`mailto:${PERSONAL.email}`}
+                className="block font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-bold tracking-tighter leading-[0.9] hover:opacity-85 transition-opacity"
+              >
+                Say Hello.
+              </a>
+              <p className="mt-6 font-serif italic text-xl md:text-2xl text-white/90 max-w-lg leading-snug">
+                Open to remote software engineering roles, freelance projects and healthcare-AI collaborations.
+              </p>
+            </div>
 
-      <div className="w-[88%] max-w-5xl mx-auto text-center relative z-10">
+            <div className="lg:col-span-5">
+              <div className="kicker !text-white/75 mb-2">Write to</div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-white pb-3">
+                <a href={`mailto:${PERSONAL.email}`} className="font-mono text-base md:text-lg break-all hover:underline underline-offset-4">
+                  {PERSONAL.email}
+                </a>
+                <button onClick={copy} className="kicker !text-white shrink-0 hover:underline underline-offset-4">
+                  {copied ? "Copied ✓" : "Copy"}
+                </button>
+              </div>
 
-        <div className="mb-10">
-          <span className="editorial-label text-white/70">06 — Get in Touch</span>
-        </div>
-
-        {/* CTA with pulse ring */}
-        <div className="mb-8">
-          <a
-            href={`mailto:${PERSONAL.email}`}
-            className="inline-block font-serif text-5xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter leading-none hover:opacity-80 transition-opacity"
-          >
-            Say Hello.
-          </a>
-        </div>
-
-        {/* Email address — visible */}
-        <div className="mb-20">
-          <a
-            href={`mailto:${PERSONAL.email}`}
-            className="inline-flex items-center gap-2 text-sm md:text-base font-mono text-white/80 hover:text-white border-b border-white/30 hover:border-white pb-0.5 transition-all"
-          >
-            <Mail size={14} />
-            {PERSONAL.email}
-          </a>
-        </div>
-
-        {/* Social links */}
-        <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12">
-          <a
-            href={PERSONAL.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-3 text-sm uppercase tracking-widest font-medium hover:text-white/70 transition-colors"
-          >
-            <FaLinkedin size={18} />
-            LinkedIn
-            <ArrowUpRight size={14} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-          </a>
-          <a
-            href={PERSONAL.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-3 text-sm uppercase tracking-widest font-medium hover:text-white/70 transition-colors"
-          >
-            <FaGithub size={18} />
-            GitHub
-            <ArrowUpRight size={14} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-          </a>
-          <a
-            href={PERSONAL.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-3 text-sm uppercase tracking-widest font-medium hover:text-white/70 transition-colors"
-          >
-            <FaWhatsapp size={18} />
-            WhatsApp
-            <ArrowUpRight size={14} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-          </a>
-        </div>
-
+              <div className="kicker !text-white/75 mt-8 mb-2">Elsewhere</div>
+              <ul className="border-t border-white/40">
+                {SOCIALS.map(({ href, label }) => (
+                  <li key={label} className="border-b border-white/40">
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between py-3 font-serif text-xl"
+                    >
+                      {label}
+                      <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

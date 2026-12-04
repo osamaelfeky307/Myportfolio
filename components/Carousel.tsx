@@ -92,7 +92,7 @@ export default function Carousel({ photos, autoplay = false, autoplayInterval = 
 
   return (
     <div 
-      className="relative w-full rounded-md border border-border overflow-hidden group"
+      className="relative w-full overflow-hidden group bg-fg"
       onMouseEnter={() => autoplay && setIsPaused(true)}
       onMouseLeave={() => autoplay && setIsPaused(false)}
     >
@@ -134,20 +134,22 @@ export default function Carousel({ photos, autoplay = false, autoplayInterval = 
         <>
           <button 
             onClick={prev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-fg hover:bg-white hover:text-accent transition-colors opacity-100 md:opacity-0 group-hover:opacity-100 z-10"
+            aria-label="Previous photo"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-bg/95 border border-fg flex items-center justify-center text-fg hover:bg-white hover:text-accent transition-colors opacity-100 md:opacity-0 group-hover:opacity-100 z-10"
           >
             <ChevronLeft size={20} />
           </button>
           
           <button 
             onClick={next}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-fg hover:bg-white hover:text-accent transition-colors opacity-100 md:opacity-0 group-hover:opacity-100 z-10"
+            aria-label="Next photo"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-bg/95 border border-fg flex items-center justify-center text-fg hover:bg-white hover:text-accent transition-colors opacity-100 md:opacity-0 group-hover:opacity-100 z-10"
           >
             <ChevronRight size={20} />
           </button>
 
           {/* Dot indicators */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+          <div className="absolute bottom-3 left-3 flex gap-1 z-10">
             {photos.map((_, i) => (
               <button
                 key={i}
@@ -157,7 +159,7 @@ export default function Carousel({ photos, autoplay = false, autoplayInterval = 
                   setProgress(0);
                   lastTimestampRef.current = null;
                 }}
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/70'}`} 
+                className={`h-[3px] transition-all duration-300 ${i === index ? 'w-5 bg-white' : 'w-2 bg-white/45 hover:bg-white/70'}`} 
               />
             ))}
           </div>

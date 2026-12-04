@@ -1,16 +1,17 @@
 "use client";
 
-import { MapPin, Code2, Heart, Shield, Globe, Trophy } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import FadeIn from "./FadeIn";
 import Carousel from "./Carousel";
+import SectionHeader from "./SectionHeader";
 
 const QUICK_FACTS = [
-  { icon: Code2,  label: "Role",      value: "Remote SWE" },
-  { icon: MapPin, label: "Location",  value: "Beheira, Egypt" },
-  { icon: Code2,  label: "Focus",     value: "AI / Backend" },
-  { icon: Heart,  label: "IEEE Lead", value: "2023–2024" },
-  { icon: Shield, label: "Military",  value: "Completed" },
-  { icon: Globe,  label: "Passport",  value: "Ready" },
+  { label: "Role",      value: "Remote SWE" },
+  { label: "Location",  value: "Beheira, Egypt" },
+  { label: "Focus",     value: "AI / Backend" },
+  { label: "IEEE Lead", value: "2023–2024" },
+  { label: "Military",  value: "Completed" },
+  { label: "Passport",  value: "Ready" },
 ];
 
 const AWARDS = [
@@ -63,104 +64,73 @@ const AWARDS = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 md:py-[15rem] bg-white flex justify-center w-full">
-      <div className="w-[88%] max-w-5xl mx-auto">
+    <section id="about" className="section-y">
+      <div className="container-x">
+        <SectionHeader index="03" runningHead="Profile" title="About" />
 
-        <div className="flex items-baseline gap-8 mb-16 md:mb-[8rem] border-b border-border pb-8">
-          <span className="editorial-label text-accent">01</span>
-          <h2 className="font-serif text-5xl md:text-6xl font-bold text-fg tracking-tight">
-            About
-          </h2>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
+          {/* Essay */}
+          <FadeIn className="lg:col-span-8">
+            <p className="font-serif text-3xl md:text-4xl leading-[1.15] text-fg">
+              Building software that matters, from AI diagnostics to infrastructure.
+            </p>
+            <div className="mt-8 md:columns-2 md:gap-10 text-base text-fg-2 leading-[1.8] [&>p]:mb-5 [&>p]:break-inside-avoid-column">
+              <p className="dropcap">
+                I am a Medical Informatics graduate specializing in Computers and Artificial Intelligence from Benha University. I am ambitious and detail-oriented, with practical experience in software development following the SDLC process, from requirements gathering and design to implementation and testing.
+              </p>
+              <p>
+                I have hands-on experience in Python, data analysis, and AI techniques, as well as mobile app development using Flutter and Dart, and web development using React and Vite.
+              </p>
+              <p>
+                I am focused on applying AI solutions and structured software development in Medical Informatics to improve healthcare outcomes and streamline medical workflows.
+              </p>
+            </div>
+          </FadeIn>
+
+          {/* Fact sheet */}
+          <FadeIn delay={0.1} className="lg:col-span-4">
+            <aside className="lg:border-l lg:border-border lg:pl-8">
+              <div className="kicker !text-fg border-b-2 border-fg pb-2">Snapshot</div>
+              <dl>
+                {QUICK_FACTS.map(({ label, value }) => (
+                  <div key={label} className="flex items-baseline justify-between gap-4 py-3 border-b border-border">
+                    <dt className="kicker">{label}</dt>
+                    <dd className="font-serif text-lg text-fg text-right">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </FadeIn>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-24">
+        {/* Honours */}
+        <FadeIn className="mt-16 md:mt-24 border-t-2 border-fg pt-2.5 flex items-baseline justify-between kicker !text-fg">
+          <span>Honours</span>
+          <span className="text-fg-3">{AWARDS.length} entries</span>
+        </FadeIn>
 
-          {/* Main Bio & Snapshot */}
-          <div className="lg:col-span-7 flex flex-col gap-16">
-
-            <FadeIn>
-              <h3 className="font-serif text-3xl md:text-4xl leading-snug text-fg">
-                Building software that matters, from AI diagnostics to infrastructure.
-              </h3>
-            </FadeIn>
-
-            <FadeIn delay={0.1}>
-              <div className="flex flex-col gap-8 text-lg text-fg-2 font-light leading-[1.8]">
-                {/* Accent left-border on first paragraph */}
-                <p className="pl-6 border-l-2 border-accent" style={{ paddingLeft: '1.5rem' }}>
-                  I am a Medical Informatics graduate specializing in Computers and Artificial Intelligence from Benha University. I am ambitious and detail-oriented, with practical experience in software development following the SDLC process, from requirements gathering and design to implementation and testing.
-                </p>
-                <p>
-                  I have hands-on experience in Python, data analysis, and AI techniques, as well as mobile app development using Flutter and Dart, and web development using React and Vite.
-                </p>
-                <p>
-                  I am focused on applying AI solutions and structured software development in Medical Informatics to improve healthcare outcomes and streamline medical workflows.
-                </p>
-              </div>
-            </FadeIn>
-
-            {/* Quick Facts — mini-cards */}
-            <FadeIn delay={0.2}>
-              <div>
-                <h4 className="editorial-label mb-6 border-b border-border pb-2">Snapshot</h4>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {QUICK_FACTS.map(({ label, value, icon: Icon }) => (
-                    <div
-                      key={label}
-                      className="group flex items-start gap-3 p-4 border border-border hover:border-accent/40 hover:bg-accent/5 rounded-[4px] transition-all duration-300"
-                    >
-                      <Icon
-                        size={16}
-                        className="shrink-0 mt-0.5 text-fg-3 group-hover:text-accent transition-colors"
-                      />
-                      <div>
-                        <div className="text-xs text-fg-3 uppercase tracking-widest mb-1">{label}</div>
-                        <div className="font-serif text-base font-semibold text-fg">{value}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </FadeIn>
-
-          </div>
-
-          {/* Sidebar Honours */}
-          <div className="lg:col-span-5">
-            <FadeIn delay={0.3}>
-              <div>
-                <h4 className="editorial-label mb-6 border-b border-border pb-2 flex items-center gap-2">
-                  <Trophy size={14} className="text-accent" /> Honours
-                </h4>
-                <div className="flex flex-col gap-12">
-                  {AWARDS.map((award, i) => (
-                    <div key={i} className="flex flex-col gap-4">
-                      <a
-                        href={award.link}
-                        target={award.link !== "#" ? "_blank" : undefined}
-                        rel="noopener noreferrer"
-                        className={`block group ${award.link !== "#" ? "" : "pointer-events-none"}`}
-                      >
-                        <div className="font-serif text-xl font-bold text-fg group-hover:text-accent transition-colors leading-snug">
-                          {award.title}
-                        </div>
-                        <div className="text-sm text-fg-3 mt-1">{award.sub}</div>
+        <div className="mt-8 grid md:grid-cols-3 gap-10 md:gap-8">
+          {AWARDS.map((award, i) => {
+            const hasLink = award.link !== "#";
+            return (
+              <FadeIn key={award.title} delay={0.08 * i}>
+                <figure>
+                  <Carousel photos={award.photos} autoplay autoplayInterval={3500 + i * 600} />
+                  <figcaption className="mt-4">
+                    <span className="font-mono text-[0.7rem] text-accent">Fig. {i + 3}</span>
+                    <div className="mt-1 font-serif text-xl font-bold text-fg leading-snug">{award.title}</div>
+                    <div className="mt-1 font-serif italic text-fg-3">{award.sub}</div>
+                    {hasLink && (
+                      <a href={award.link} target="_blank" rel="noopener noreferrer" className="link-u mt-3 text-sm font-medium text-fg">
+                        View evidence <ArrowUpRight size={14} />
                       </a>
-
-                      {award.photos && award.photos.length > 0 && (
-                        <div className="pt-2">
-                          <Carousel photos={award.photos} autoplay />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-
+                    )}
+                  </figcaption>
+                </figure>
+              </FadeIn>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

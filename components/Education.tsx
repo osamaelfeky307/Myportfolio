@@ -3,70 +3,49 @@
 import { EDUCATION } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 import FadeIn from "./FadeIn";
+import SectionHeader from "./SectionHeader";
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 md:py-[15rem] bg-bg flex justify-center w-full">
-      <div className="w-[88%] max-w-5xl mx-auto">
-        
-        <div className="flex items-baseline gap-8 mb-16 md:mb-[8rem] border-b border-border pb-8">
-          <span className="editorial-label text-accent">03</span>
-          <h2 className="font-serif text-5xl md:text-6xl font-bold text-fg tracking-tight">
-            Education
-          </h2>
-        </div>
+    <section id="education" className="section-y">
+      <div className="container-x">
+        <SectionHeader index="05" runningHead="Studies" title="Education" />
 
-        <div className="flex flex-col">
+        <div className="grid md:grid-cols-2 border-t-2 border-fg md:divide-x divide-border">
           {EDUCATION.map((item, i) => (
-            <FadeIn key={item.id} delay={0.1}>
-              <div 
-                className="py-32 border-b border-border flex flex-col md:flex-row gap-8 md:gap-16 hover:bg-black/[0.02] transition-colors -mx-6 px-6" 
-              >
-              
-              {/* Period & Note */}
-              <div className="md:w-1/4 shrink-0 flex flex-col gap-2">
-                <span className="editorial-label">{item.period}</span>
-                {item.highlight && (
-                  <span className="text-xs font-bold text-accent uppercase tracking-widest">{item.highlight}</span>
-                )}
-                {item.note && <span className="text-sm text-fg-3">{item.note}</span>}
-              </div>
-
-              {/* Details */}
-              <div className="md:w-3/4 flex flex-col md:flex-row md:items-start gap-8 md:gap-16 justify-between max-w-2xl">
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-4 mb-2">
-                    {item.logo && (
-                      <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-border bg-white flex items-center justify-center p-1">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.logo} alt={`${item.institution} logo`} className="w-full h-full object-contain" />
-                      </div>
-                    )}
-                    <h3 className="font-serif text-3xl font-bold text-fg">{item.degree}</h3>
-                  </div>
-                  <div className="text-xl text-fg-2 font-medium">{item.institution}</div>
-                  <div className="text-base text-fg-3">{item.field}</div>
-                  {item.grade && <div className="text-base font-semibold text-fg mt-4">{item.grade}</div>}
+            <FadeIn key={item.id} delay={0.08 * i} className={`py-8 ${i === 0 ? "md:pr-10" : "md:pl-10 border-t md:border-t-0 border-border"}`}>
+              <article className="flex flex-col h-full">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="kicker">{item.type === "degree" ? "Degree" : "Certificate"}</span>
+                  <span className="font-mono text-xs text-fg-3">{item.period}</span>
                 </div>
 
-                {item.link && (
-                  <a 
-                    href={item.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="group flex items-center gap-2 text-sm uppercase tracking-widest font-medium text-fg hover:text-accent transition-colors whitespace-nowrap mt-4 md:mt-0 shrink-0"
-                  >
-                    {item.linkLabel}
-                    <ArrowUpRight size={16} className="group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                )}
-              </div>
+                <div className="mt-6 flex items-start gap-4">
+                  {item.logo && (
+                    <span className="w-14 h-14 shrink-0 border border-border bg-white flex items-center justify-center p-1.5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.logo} alt={`${item.institution} logo`} className="w-full h-full object-contain" />
+                    </span>
+                  )}
+                  <h3 className="font-serif text-2xl md:text-3xl font-bold text-fg leading-tight">{item.degree}</h3>
+                </div>
 
-              </div>
+                <p className="mt-4 text-fg font-medium">{item.institution}</p>
+                <p className="font-serif italic text-fg-3">{item.field}</p>
+                {item.note && <p className="mt-1 text-sm text-fg-3">{item.note}</p>}
+
+                <div className="mt-auto pt-6 flex flex-wrap items-baseline justify-between gap-3 border-t border-border">
+                  {item.grade && <span className="kicker !text-accent">{item.grade}</span>}
+                  {item.link && (
+                    <a href={item.link} target="_blank" rel="noopener noreferrer" className="link-u text-sm font-medium text-fg">
+                      {item.linkLabel} <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                </div>
+              </article>
             </FadeIn>
           ))}
         </div>
-
       </div>
     </section>
   );

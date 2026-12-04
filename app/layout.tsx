@@ -39,8 +39,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${jetbrains.variable} ${playfair.variable} font-sans antialiased bg-bg text-fg`}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${jetbrains.variable} ${playfair.variable}`}>
+      <body className="font-sans antialiased bg-bg text-fg">
         <SplashScreen />
         {children}
       </body>

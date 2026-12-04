@@ -1,101 +1,117 @@
 "use client";
 
-import { PROJECTS } from "@/lib/data";
+import Image from "next/image";
+import { PERSONAL, PROJECTS, Project } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 import FadeIn from "./FadeIn";
+import SectionHeader from "./SectionHeader";
+
+const STATUS_COLOR: Record<Project["statusVariant"], string> = {
+  award:     "text-accent",
+  deployed:  "text-emerald-700",
+  research:  "text-violet-700",
+  completed: "text-fg-2",
+  published: "text-fg-2",
+};
+
+function EvidenceLink({ project }: { project: Project }) {
+  if (project.evidenceUrl === "#") {
+    return <span className="kicker !text-fg-3/60">Link coming soon</span>;
+  }
+  return (
+    <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="link-u text-sm font-medium text-fg">
+      {project.evidenceLabel} <ArrowUpRight size={14} />
+    </a>
+  );
+}
+
+function TechLine({ stack }: { stack: string[] }) {
+  return (
+    <p className="font-mono text-[0.72rem] text-fg-3 leading-relaxed">
+      <span className="text-fg-2">Stack —</span> {stack.join(" · ")}
+    </p>
+  );
+}
 
 export default function Work() {
+  const [featured, ...rest] = PROJECTS;
+
   return (
-    <section id="work" className="py-24 md:py-[15rem] bg-bg flex justify-center w-full">
-      <div className="w-[88%] max-w-5xl mx-auto">
+    <section id="work" className="section-y">
+      <div className="container-x">
+        <SectionHeader
+          index="01"
+          runningHead="Projects"
+          title="Selected Work"
+          description="AI-powered healthcare, production systems and cross-platform apps, from award-winning prototypes to deployed tools."
+        />
 
-        <div className="flex items-baseline gap-8 mb-16 md:mb-[8rem] border-b border-border pb-8">
-          <span className="editorial-label text-accent">04</span>
-          <h2 className="font-serif text-5xl md:text-6xl font-bold text-fg tracking-tight">
-            Selected Work
-          </h2>
-        </div>
+        {/* ── Feature spread ── */}
+        <FadeIn>
+          <article className="grid md:grid-cols-12 gap-6 md:gap-10 pb-12 md:pb-16 border-b border-fg">
+            <figure className="md:col-span-7">
+              <div className="group relative aspect-[4/3] overflow-hidden bg-surface">
+                <Image
+                  src="/photos/Benha%20University%20Innovation%20Marathon%202024/482014349_1179852523499543_4352729009518089294_n.jpg"
+                  alt="Team receiving 1st place at the Benha University AI Innovations Marathon"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  className="object-cover object-[center_62%] transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="fig-caption mt-3">
+                <b>Fig. 2</b>The team with the first-place cheque, Benha University AI Innovations Marathon, 2024.
+              </figcaption>
+            </figure>
 
-        <div className="flex flex-col">
-          {PROJECTS.map((project, i) => (
-            <FadeIn key={project.id} delay={i * 0.08}>
-              <div className="group relative py-12 md:py-16 border-b border-border flex flex-col md:flex-row md:items-start gap-6 md:gap-16 transition-all duration-300 -mx-6 px-6 hover:bg-surface">
+            <div className="md:col-span-5 flex flex-col">
+              <div className="flex items-baseline justify-between border-b border-border pb-3">
+                <span className="kicker">{featured.categoryLabel}</span>
+                <span className="font-serif text-4xl font-bold text-accent leading-none">01</span>
+              </div>
+              <h3 className="mt-5 font-serif text-4xl md:text-5xl font-bold text-fg leading-[1.02] tracking-tight">
+                {featured.title}
+              </h3>
+              <p className={`mt-4 kicker ${STATUS_COLOR[featured.statusVariant]}`}>{featured.status}</p>
+              <p className="dropcap mt-5 text-fg-2 text-base md:text-lg leading-relaxed">
+                {featured.description}
+              </p>
+              <div className="mt-auto pt-6 flex flex-col gap-4">
+                <TechLine stack={featured.techStack} />
+                <EvidenceLink project={featured} />
+              </div>
+            </div>
+          </article>
+        </FadeIn>
 
-                {/* Project number — decorative */}
-                <span
-                  className="absolute top-8 right-6 font-serif text-7xl font-bold text-border group-hover:text-accent/10 transition-colors duration-500 select-none leading-none pointer-events-none hidden md:block"
-                  aria-hidden
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                {/* Left: Meta */}
-                <div className="md:w-1/4 flex flex-col gap-2 shrink-0 pt-1">
-                  <span className="editorial-label">{project.categoryLabel}</span>
-                  <span
-                    className={`text-xs font-bold uppercase tracking-widest ${
-                      project.statusVariant === "award"
-                        ? "text-accent"
-                        : project.statusVariant === "deployed"
-                        ? "text-emerald-600"
-                        : "text-fg-3"
-                    }`}
-                  >
-                    {project.status}
+        {/* ── Columns ── */}
+        <div className="mt-10 md:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          {rest.map((project, i) => (
+            <FadeIn key={project.id} delay={0.06 * i} className="h-full">
+              <article className="group h-full flex flex-col border-t-2 border-fg pt-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="kicker">{project.categoryLabel}</span>
+                  <span className="font-serif text-2xl font-bold text-fg-3/50 group-hover:text-accent transition-colors leading-none">
+                    {String(i + 2).padStart(2, "0")}
                   </span>
                 </div>
-
-                {/* Right: Content */}
-                <div className="md:w-3/4 flex flex-col gap-6 relative">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                    <h3 className="font-serif text-3xl md:text-4xl font-bold text-fg group-hover:text-accent transition-colors duration-300">
-                      {project.title}
-                    </h3>
-
-                    <a
-                      href={project.evidenceUrl}
-                      target={project.evidenceUrl !== "#" ? "_blank" : undefined}
-                      rel="noopener noreferrer"
-                      className={`flex items-center gap-2 text-xs uppercase tracking-widest font-medium shrink-0 mt-1 transition-all duration-200 ${
-                        project.evidenceUrl === "#"
-                          ? "text-fg-3/30 cursor-not-allowed"
-                          : "text-fg hover:text-accent"
-                      }`}
-                    >
-                      {project.evidenceLabel}
-                      <ArrowUpRight
-                        size={16}
-                        className={
-                          project.evidenceUrl === "#"
-                            ? "opacity-30"
-                            : "group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform"
-                        }
-                      />
-                    </a>
-                  </div>
-
-                  <p className="text-fg-2 text-lg leading-[1.8] max-w-2xl">
-                    {project.description}
-                  </p>
-
-                  {/* Tech stack pills */}
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="skill-pill text-xs"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <h3 className="mt-4 font-serif text-2xl font-bold text-fg leading-tight">{project.title}</h3>
+                <p className={`mt-2 kicker !text-[0.62rem] ${STATUS_COLOR[project.statusVariant]}`}>{project.status}</p>
+                <p className="mt-4 text-[0.95rem] text-fg-2 leading-relaxed">{project.description}</p>
+                <div className="mt-auto pt-6 flex flex-col gap-3">
+                  <TechLine stack={project.techStack} />
+                  <EvidenceLink project={project} />
                 </div>
-
-              </div>
+              </article>
             </FadeIn>
           ))}
         </div>
 
+        <FadeIn className="mt-12 pt-4 border-t border-border flex justify-end">
+          <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer" className="link-u font-serif italic text-lg text-fg">
+            More work on GitHub <ArrowUpRight size={16} />
+          </a>
+        </FadeIn>
       </div>
     </section>
   );

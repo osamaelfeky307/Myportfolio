@@ -2,6 +2,7 @@
 
 import { SKILLS } from "@/lib/data";
 import FadeIn from "./FadeIn";
+import SectionHeader from "./SectionHeader";
 
 const PROFICIENCY_COLOR: Record<string, string> = {
   Advanced:     "bg-accent",
@@ -13,44 +14,42 @@ const PROFICIENCY_COLOR: Record<string, string> = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-[15rem] bg-white flex justify-center w-full">
-      <div className="w-[88%] max-w-5xl mx-auto">
+    <section id="skills" className="section-y bg-surface">
+      <div className="container-x">
+        <SectionHeader index="04" runningHead="Toolkit" title="Expertise" />
 
-        <div className="flex items-baseline gap-8 mb-16 md:mb-[8rem] border-b border-border pb-8">
-          <span className="editorial-label text-accent">05</span>
-          <h2 className="font-serif text-5xl md:text-6xl font-bold text-fg tracking-tight">
-            Expertise
-          </h2>
-        </div>
+        <FadeIn>
+          {/* Table header (desktop) */}
+          <div className="hidden md:grid grid-cols-12 gap-8 border-b-2 border-fg pb-2 kicker !text-fg">
+            <span className="col-span-1">No.</span>
+            <span className="col-span-3">Discipline</span>
+            <span className="col-span-2">Level</span>
+            <span className="col-span-6">Tools &amp; practices</span>
+          </div>
+          <div className="md:hidden border-t-2 border-fg" />
 
-        <div className="flex flex-col gap-16">
           {SKILLS.map((cat) => (
-            <FadeIn key={cat.heading} delay={0.1}>
-              <div className="border-t border-border pt-12">
-                {/* Header row */}
-                <div className="flex items-center justify-between mb-8">
-                  <h3 className="font-serif text-2xl md:text-3xl font-bold text-fg">{cat.heading}</h3>
-                  <span className="flex items-center gap-2 editorial-label">
-                    <span
-                      className={`inline-block w-2 h-2 rounded-full ${PROFICIENCY_COLOR[cat.proficiency] ?? "bg-fg-3"}`}
-                    />
-                    {cat.proficiency}
+            <div
+              key={cat.heading}
+              className="grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-4 md:gap-x-8 gap-y-2 py-6 border-b border-border items-baseline"
+            >
+              <span className="md:col-span-1 font-mono text-xs text-fg-3">{cat.number}</span>
+              <h3 className="md:col-span-3 font-serif text-2xl font-bold text-fg leading-tight">{cat.heading}</h3>
+              <span className="col-start-2 md:col-start-auto md:col-span-2 flex items-center gap-2 kicker">
+                <span className={`w-2 h-2 ${PROFICIENCY_COLOR[cat.proficiency] ?? "bg-fg-3"}`} />
+                {cat.proficiency}
+              </span>
+              <p className="col-start-2 md:col-start-auto md:col-span-6 text-fg-2 leading-relaxed">
+                {cat.skills.map((skill, i) => (
+                  <span key={skill}>
+                    {skill}
+                    {i < cat.skills.length - 1 && <span className="text-accent mx-2">/</span>}
                   </span>
-                </div>
-
-                {/* Pill tags */}
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((skill) => (
-                    <span key={skill} className="skill-pill">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </FadeIn>
+                ))}
+              </p>
+            </div>
           ))}
-        </div>
-
+        </FadeIn>
       </div>
     </section>
   );

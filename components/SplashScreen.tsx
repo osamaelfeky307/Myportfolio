@@ -13,7 +13,7 @@ export default function SplashScreen() {
     const timer = setTimeout(() => {
       setLoading(false);
       document.body.style.overflow = "unset";
-    }, 2500);
+    }, 1600);
 
     return () => {
       clearTimeout(timer);
@@ -31,17 +31,6 @@ export default function SplashScreen() {
           transition={{ duration: 0.7, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] bg-bg flex flex-col items-center justify-center pointer-events-auto"
         >
-          {/* Glow blob */}
-          <div
-            className="absolute rounded-full pointer-events-none"
-            style={{
-              width: "500px",
-              height: "500px",
-              background: "radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%)",
-              filter: "blur(60px)",
-            }}
-          />
-
           {/* Logo */}
           <motion.div
             className="relative w-[80vw] max-w-[300px] h-[80px] md:h-[96px] mb-10 shrink-0"
@@ -61,12 +50,12 @@ export default function SplashScreen() {
 
 
           {/* Progress bar with glow */}
-          <div className="w-48 h-[3px] bg-border rounded-full overflow-hidden">
+          <div className="w-48 h-[3px] bg-border overflow-hidden">
             <motion.div
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
-              transition={{ duration: 2.2, ease: "easeInOut" }}
-              className="h-full bg-accent rounded-full"
+              transition={{ duration: 1.4, ease: "easeInOut" }}
+              className="h-full bg-accent"
               style={{
                 boxShadow: "0 0 12px rgba(249,115,22,0.7), 0 0 24px rgba(249,115,22,0.35)",
               }}
