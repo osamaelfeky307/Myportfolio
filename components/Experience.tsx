@@ -26,9 +26,10 @@ const HighlightNumbers = ({ text }: { text: string }) => (
 
 function Logo({ src, alt }: { src: string; alt: string }) {
   return (
-    <span className="w-8 h-8 shrink-0 border border-border bg-white flex items-center justify-center">
+    // Fixed height, natural width: square logos stay square, wide lockups stay legible
+    <span className="h-8 min-w-8 shrink-0 border border-border bg-white flex items-center justify-center p-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} className="w-full h-full object-contain p-1" />
+      <img src={src} alt={alt} className="h-full w-auto max-w-[96px] object-contain" />
     </span>
   );
 }
@@ -95,6 +96,14 @@ function Entry({
         <div className="overflow-hidden">
           <div className="md:grid md:grid-cols-12 md:gap-x-8 pb-8 md:pb-10">
             <div className="md:col-start-4 md:col-span-9">
+              {entry.logoBanner && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={entry.logoBanner}
+                  alt={`${entry.org} logo`}
+                  className="h-24 md:h-32 w-auto max-w-full object-contain mb-8 bg-white border border-border p-3 md:p-4"
+                />
+              )}
               <ul className="flex flex-col gap-3 max-w-2xl">
                 {entry.bullets.map((bullet, bi) => (
                   <li key={bi} className="flex gap-4 text-fg-2 leading-relaxed text-[0.95rem] md:text-base">

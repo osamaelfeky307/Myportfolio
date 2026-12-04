@@ -116,6 +116,8 @@ export interface ExperienceEntry {
   link?: string;
   logo?: string;
   secondaryLogo?: string;
+  /** Wide logo lockup shown at full size when the entry is expanded */
+  logoBanner?: string;
   bullets: string[];
   photos?: string[];
   photoAlts?: string[];
@@ -135,13 +137,13 @@ export const EXPERIENCE: ExperienceCard[] = [
     icon: "globe",
     entries: [
       {
-        period: "2026",
-        role: "HorizonCraft Program Trainee",
-        org: "HorizonCraft — International Placement Program",
+        period: "Sep 2026",
+        role: "HorizonCraft National Youth Training Program",
+        org: "Interreg NEXT MED, funded by the European Commission — Alexandria, Egypt",
+        logoBanner: "/logos/HorizonCraft.png",
         bullets: [
-          "Trained in the HorizonCraft program, an international placement program connecting engineers with companies abroad.",
-          "Built cross-cultural communication and collaboration skills alongside participants from different countries and backgrounds.",
-          "Open to travel anywhere worldwide, and genuinely enjoys working with people from different cultures and backgrounds.",
+          "Selected as one of 35 participants nationwide for an 80-hour program on design thinking, circular economy, and cross-border career readiness.",
+          "Trained in digital sprint management, financial budgeting, AI prompting for productivity, and pitching; pitched social innovation initiatives to industry panels in cross-functional team sprints.",
         ],
         photos: [
           "/photos/HorizonCraft/1.jpg",
