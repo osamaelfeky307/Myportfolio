@@ -58,9 +58,9 @@ export default function Navbar() {
             href="#home"
             onClick={(e) => { e.preventDefault(); go("#home"); }}
             className="relative h-9 w-36 md:h-10 md:w-44 shrink-0"
-            aria-label="Osama Elfeky — home"
+            aria-label="Osama Othman — home"
           >
-            <Image src="/logos/OsamaElfekyLogo.png" alt="Osama Elfeky" fill className="object-contain object-left" priority />
+            <Image src="/logos/OsamaElfekyLogo.png" alt="Osama Othman" fill className="object-contain object-left" priority />
           </a>
 
           <ul className="hidden md:flex items-center gap-7">

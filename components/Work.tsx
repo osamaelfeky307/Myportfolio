@@ -15,9 +15,7 @@ const STATUS_COLOR: Record<Project["statusVariant"], string> = {
 };
 
 function EvidenceLink({ project }: { project: Project }) {
-  if (project.evidenceUrl === "#") {
-    return <span className="kicker !text-fg-3/60">Link coming soon</span>;
-  }
+  if (!project.evidenceUrl || project.evidenceUrl === "#") return null;
   return (
     <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="link-u text-sm font-medium text-fg">
       {project.evidenceLabel} <ArrowUpRight size={14} />

@@ -3,8 +3,8 @@
 // ============================================================
 
 export const PERSONAL = {
-  name: "Osama Elfeky",
-  initials: "OE",
+  name: "Osama Othman",
+  initials: "OO",
   title: "Software Engineer & Medical Informatics",
   tagline:
     "Building intelligent software solutions, from AI-powered healthcare diagnostics to scalable web and cross-platform apps.",
@@ -15,7 +15,7 @@ export const PERSONAL = {
   github: "https://github.com/osamaelfeky307",
   whatsapp: "https://wa.me/qr/J2SRPUH2VRODH1",
   cvLink:
-    "/Osama Fayez Abdelkhalik Attia Othamn CV - July 2026.pdf",
+    "/Osama-Othman-CV-2026.pdf",
 };
 
 export type ProjectTag =
@@ -41,8 +41,8 @@ export interface Project {
   status: string;
   statusVariant: StatusVariant;
   techStack: string[];
-  evidenceLabel: string;
-  evidenceUrl: string;
+  evidenceLabel?: string;
+  evidenceUrl?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -71,7 +71,8 @@ export const PROJECTS: Project[] = [
     statusVariant: "research",
     techStack: ["Python", "Machine Learning", "Data Analysis", "IEEE"],
     evidenceLabel: "IEEE Paper",
-    evidenceUrl: "#", // placeholder — add DOI once available
+    evidenceUrl:
+      "https://docs.google.com/document/d/1FkEIvOTknGhugJp0YrEbtjzlpYiMAwXg/view",
   },
   {
     id: "schools-project",
@@ -83,8 +84,6 @@ export const PROJECTS: Project[] = [
     status: "✅ Deployed",
     statusVariant: "deployed",
     techStack: ["Next.js", "React", "PostgreSQL"],
-    evidenceLabel: "GitHub",
-    evidenceUrl: "#", // placeholder — add repo URL
   },
   {
     id: "commander-gate",
@@ -96,8 +95,6 @@ export const PROJECTS: Project[] = [
     status: "✅ Deployed",
     statusVariant: "deployed",
     techStack: ["Python", "Desktop", "Real-time", "Access Control"],
-    evidenceLabel: "GitHub",
-    evidenceUrl: "#", // placeholder — add repo URL
   },
   {
     id: "nike-eco",
@@ -109,8 +106,6 @@ export const PROJECTS: Project[] = [
     status: "🎓 ITI Project — 92%",
     statusVariant: "completed",
     techStack: ["Flutter", "Dart", "Firebase"],
-    evidenceLabel: "GitHub",
-    evidenceUrl: "#", // placeholder — add repo URL
   },
 ];
 
@@ -123,6 +118,7 @@ export interface ExperienceEntry {
   secondaryLogo?: string;
   bullets: string[];
   photos?: string[];
+  photoAlts?: string[];
 }
 
 export interface ExperienceCard {
@@ -133,6 +129,39 @@ export interface ExperienceCard {
 }
 
 export const EXPERIENCE: ExperienceCard[] = [
+  {
+    id: "international",
+    heading: "International Programs",
+    icon: "globe",
+    entries: [
+      {
+        period: "2026",
+        role: "HorizonCraft Program Trainee",
+        org: "HorizonCraft — International Placement Program",
+        bullets: [
+          "Trained in the HorizonCraft program, an international placement program connecting engineers with companies abroad.",
+          "Built cross-cultural communication and collaboration skills alongside participants from different countries and backgrounds.",
+          "Open to travel anywhere worldwide, and genuinely enjoys working with people from different cultures and backgrounds.",
+        ],
+        photos: [
+          "/photos/HorizonCraft/1.jpg",
+          "/photos/HorizonCraft/2.jpg",
+          "/photos/HorizonCraft/3.jpg",
+          "/photos/HorizonCraft/4.jpg",
+          "/photos/HorizonCraft/5.jpg",
+          "/photos/HorizonCraft/6.jpg",
+        ],
+        photoAlts: [
+          "Osama with a fellow participant next to the HorizonCraft program banner",
+          "Osama at the HorizonCraft panel event in a grey blazer",
+          "Osama with a HorizonCraft organizer in front of the program banner",
+          "Osama with a fellow participant at the HorizonCraft conference",
+          "The HorizonCraft 2026 cohort group photo",
+          "Group dinner with the HorizonCraft cohort at the Hilton",
+        ],
+      },
+    ],
+  },
   {
     id: "leadership",
     heading: "Tech Leadership & Education",
@@ -358,8 +387,8 @@ export const EDUCATION: EducationItem[] = [
     field: "Scientific Computing / Medical Informatics",
     period: "2020 – 2024",
     grade: "GPA 3.11 · 132 Credits",
-    link: "/Osama Fayez Abdelkhalik Attia Othamn CV - July 2026.pdf",
-    linkLabel: "View Transcript",
+    link: "/Osama-Othman-CV-2026.pdf",
+    linkLabel: "Download CV",
     note: "Benha, Egypt",
     logo: "/logos/Benha University.png",
   },

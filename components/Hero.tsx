@@ -58,7 +58,7 @@ export default function Hero() {
             <span className="kicker !text-accent">00 — Introduction</span>
 
             <h1 className="mt-4 font-serif font-bold tracking-tight text-fg leading-[0.9] text-[3.6rem] sm:text-7xl lg:text-[6.5rem]">
-              Osama<br />Elfeky<span className="text-accent">.</span>
+              Osama<br />Othman<span className="text-accent">.</span>
             </h1>
             <p className="mt-4 kicker">Osama Fayez Abdelkhalik Attia Othman</p>
 
@@ -121,7 +121,7 @@ export default function Hero() {
             <div className="group relative aspect-[4/5] overflow-hidden bg-surface">
               <Image
                 src="/profile.jpg"
-                alt="Osama Elfeky"
+                alt="Osama Othman"
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
                 className="object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-700"
@@ -129,7 +129,7 @@ export default function Hero() {
               />
             </div>
             <figcaption className="fig-caption mt-3 pt-2 border-t border-border">
-              <b>Fig. 1</b>Osama Elfeky — {PERSONAL.location}.
+              <b>Fig. 1</b>Osama Othman — {PERSONAL.location}.
             </figcaption>
           </motion.figure>
         </div>

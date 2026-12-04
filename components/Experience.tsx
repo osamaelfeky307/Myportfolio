@@ -12,6 +12,7 @@ const SHORT: Record<string, string> = {
   leadership: "Leadership",
   "swe-it": "Engineering",
   volunteering: "Community",
+  international: "International",
 };
 
 // Highlight numbers in bullet text
@@ -111,7 +112,7 @@ function Entry({
 
               {entry.photos && entry.photos.length > 0 && isOpen && (
                 <figure className="mt-8">
-                  <Carousel photos={entry.photos} autoplay autoplayInterval={4000} />
+                  <Carousel photos={entry.photos} alts={entry.photoAlts} autoplay autoplayInterval={4000} />
                   <figcaption className="fig-caption mt-3">
                     <b>Fig.</b>{entry.role}, {entry.org}.
                   </figcaption>

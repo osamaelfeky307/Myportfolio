@@ -11,7 +11,7 @@ const QUICK_FACTS = [
   { label: "Focus",     value: "AI / Backend" },
   { label: "IEEE Lead", value: "2023–2024" },
   { label: "Military",  value: "Completed" },
-  { label: "Passport",  value: "Ready" },
+  { label: "Open to",   value: "Travel worldwide" },
 ];
 
 const AWARDS = [
@@ -46,10 +46,9 @@ const AWARDS = [
   {
     title: "IEEE ESPC 2024 — 4th Place",
     sub: "ASD Detection · 4th of 27",
-    link: "#",
+    link: "https://docs.google.com/document/d/1FkEIvOTknGhugJp0YrEbtjzlpYiMAwXg/view",
     photos: [
       "/photos/ESPC/1.webp",
-      "/photos/ESPC/2.jpg",
       "/photos/ESPC/3.webp",
       "/photos/ESPC/653682085_18072646319539726_5550343415220154945_n.jpg",
       "/photos/ESPC/656265813_18124663498582559_8893943703404040947_n.webp",
@@ -83,6 +82,9 @@ export default function About() {
               </p>
               <p>
                 I am focused on applying AI solutions and structured software development in Medical Informatics to improve healthcare outcomes and streamline medical workflows.
+              </p>
+              <p>
+                I recently trained in the HorizonCraft program, an international placement program connecting engineers with companies abroad. I am open to travel anywhere and genuinely enjoy working with people from different cultures and backgrounds.
               </p>
             </div>
           </FadeIn>

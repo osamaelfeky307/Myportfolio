@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-12 gap-10 pb-10 border-b border-fg">
           <div className="md:col-span-5">
             <div className="relative h-14 w-56">
-              <Image src="/logos/OsamaElfekyLogo.png" alt="Osama Elfeky signature" fill className="object-contain object-left" />
+              <Image src="/logos/OsamaElfekyLogo.png" alt="Osama Othman signature" fill className="object-contain object-left" />
             </div>
             <p className="mt-3 font-serif italic text-fg-3">{PERSONAL.title}</p>
           </div>
@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-5 flex flex-col sm:flex-row justify-between gap-3 kicker">
-          <span>&copy; {year} Osama Elfeky.</span>
+          <span>&copy; {year} Osama Othman.</span>
           <span>Designed &amp; Built with Precision.</span>
           <button onClick={() => go("#home")} className="text-left sm:text-right hover:!text-accent transition-colors">
             Back to top ↑
